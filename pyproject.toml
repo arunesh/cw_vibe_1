@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codewalk"
+version = "0.1.0"
+description = "LLM-Based Agentic Code Understanding System"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Codewalk Team"}
+]
+keywords = ["code-analysis", "llm", "agents", "architecture"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "anthropic>=0.18.0",
+    "openai>=1.12.0",
+    "tree-sitter>=0.20.0",
+    "tree-sitter-languages>=1.10.0",
+    "pygments>=2.17.0",
+    "networkx>=3.2.1",
+    "numpy>=1.26.0",
+    "pydantic>=2.6.0",
+    "click>=8.1.7",
+    "rich>=13.7.0",
+    "python-dotenv>=1.0.0",
+    "aiofiles>=23.2.1",
+    "tenacity>=8.2.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "ruff>=0.2.0",
+    "mypy>=1.8.0",
+]
+
+vector = [
+    "chromadb>=0.4.22",
+    "sentence-transformers>=2.3.1",
+]
+
+graph = [
+    "neo4j>=5.17.0",
+]
+
+all = [
+    "codewalk[dev,vector,graph]",
+]
+
+[project.scripts]
+codewalk = "codewalk.cli.main:cli"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"

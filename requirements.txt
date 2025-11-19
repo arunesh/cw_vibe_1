@@ -1,0 +1,29 @@
+# Core dependencies
+anthropic>=0.18.0
+openai>=1.12.0
+tree-sitter>=0.20.0
+tree-sitter-languages>=1.10.0
+pygments>=2.17.0
+networkx>=3.2.1
+numpy>=1.26.0
+pydantic>=2.6.0
+click>=8.1.7
+rich>=13.7.0
+python-dotenv>=1.0.0
+aiofiles>=23.2.1
+tenacity>=8.2.3
+
+# Vector DB
+chromadb>=0.4.22
+sentence-transformers>=2.3.1
+
+# Graph DB
+neo4j>=5.17.0
+
+# Development
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
+black>=24.1.0
+ruff>=0.2.0
+mypy>=1.8.0
